@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #eee; /* Fundo cinza só para ver a caixa preta */
+}
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.stars {
+    height: 150px;
+    width: 500px;
+    background: black;
+    text-align: center;
+    padding: 20px;
+    position: relative; /* Necessário para posicionar o .result */
+}
+
+/* Esconde as bolinhas do radio */
+.stars input {
+    display: none;
+}
+
+/* Estiliza as estrelas */
+.stars label {
+    float: right;
+    font-size: 80px; /* Tamanho das estrelas */
+    color: #444; /* Cor da estrela apagada */
+    margin: 0 5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.stars label:before {
+    content: "★";
+}
+
+/* Lógica de acender ao clicar e passar o mouse */
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+    color: gold;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+}
+
+/* Estilo do Texto de Resultado */
+.stars .result {
+    position: absolute;
+    bottom: 15px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
+
+.stars .result:before {
+    font-size: 25px;
+    font-weight: 500;
+    color: gold;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Conteúdo dinâmico */
+#five:checked ~ .result:before { content: "I love it 😍"; }
+#four:checked ~ .result:before { content: "I like it 😎"; }
+#three:checked ~ .result:before { content: "It's good 😄"; }
+#two:checked ~ .result:before { content: "I don't like it 😒"; }
+#one:checked ~ .result:before { content: "I hate it 😠"; }
